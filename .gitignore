@@ -1,0 +1,25 @@
+# Visual Studio / Xamarin build artifacts
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.pdb
+*.apk
+*.exe
+*.dll
+
+# Firebase config (use .example as template)
+**/google-services.json
+!**/google-services.json.example
+
+# Local-only docs (PII originals, image-based decks, project archives)
+docs/_archive/local-only/
+
+# Backups
+*.zip
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
