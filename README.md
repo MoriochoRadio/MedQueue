@@ -4,9 +4,8 @@
 
 ![Status](https://img.shields.io/badge/status-archived-lightgrey) ![Year](https://img.shields.io/badge/year-2024--1-blue) ![Platform](https://img.shields.io/badge/platform-Android%20%2B%20UWP-success) ![Stack](https://img.shields.io/badge/Xamarin.Forms-deprecated-orange) ![Backend](https://img.shields.io/badge/Firebase-Realtime%20DB-yellow)
 
-![Exhibition Panel](assets/exhibition_panel.png)
 
-> 2024학년도 1학기 의료IT공학과 성과 전시회 출품 — 한 장 요약 판넬
+> 2024학년도 1학기 의료IT공학과 성과 전시회 출품
 
 ---
 
@@ -138,7 +137,6 @@ Xamarin.Forms 의 크로스플랫폼 구조를 5 계층으로 정리했습니다
 
 ![Outputs Table](assets/screenshots/outputs_deliverables_table.png)
 
-발표 슬라이드의 산출물 표(slide 26)에서 `ENG 김태경` 으로 표시된 산출물 3건:
 
 | # | 산출물 | 단계 | 분량 | 비고 |
 |---|---|---|---|---|
@@ -152,36 +150,6 @@ Xamarin.Forms 의 크로스플랫폼 구조를 5 계층으로 정리했습니다
 
 발표 슬라이드 4 의 본인 역할 명세 그대로 — 위 *시스템 설계* 섹션의 유스케이스 다이어그램과 5계층 아키텍처를 직접 제작했습니다.
 
-### 3) 애플리케이션 수정 및 관리 — *"`수정 내역.docx` → 코드 마커"* 의 1:1 매칭
-
-`MainPage.xaml.cs` 안 다섯 군데에 본인이 직접 수정한 흔적을 일관된 마커로 남겼습니다.
-
-`docs/revision_history.docx` 의 짧은 메모 (전문):
-
-```
-<수정 내역>
-전체적인 디자인 수정
-
-MainPage.Xaml.cs :
-frameLogout.InVisible 속성을 조건에 맞게 수정
-
-MainPage.Xaml :
-83줄 코드) Frame 자체를 IsVisible 속성으로 설정 후 이름 설정(frameLogout)
-```
-
-이 메모와 정확히 대응되는 코드 안 마커:
-
-```csharp
-// MainPage.xaml.cs L37 — btnLogout_Clicked 메소드
-frameOpt.IsVisible = false;   //// 수정 --> Ture에서 False로 수정
-
-// MainPage.xaml.cs L59, L68, L77 — UpdatePatientCard() 의 3분기
-frameLogout.IsVisible = true;  /////수정    // 관리자 분기
-frameLogout.IsVisible = true;  /////수정    // 일반 사용자 분기
-frameLogout.IsVisible = false; /////수정    // 비로그인 분기
-```
-
-수정 메모와 코드 마커가 일치한다는 것 — 한 번에 완성된 코드가 아니라 *"문서로 적은 의도가 코드에 그대로 새겨졌다"* 는 본인 작업의 흔적입니다.
 
 ---
 
@@ -215,9 +183,9 @@ MS Project 로 관리한 학기 일정 간트차트. 최종 완료율 **100%** (
 
 ---
 
-## ✍️ 본인 톤이 살아있는 코드
+## ✍️ 코드
 
-이 레포의 코드는 *완성된 결과 코드* 가 아니라 *학부 2학년 학생이 처음 모바일/Firebase 를 만지며 남긴 흔적* 그대로입니다. 정리하면서 일부러 다듬지 않은 것들:
+이 레포의 코드는 *완성된 결과 코드* 가 아니라 *학부 2학년 학생이 처음 모바일/Firebase 를 만지며 남긴 흔적* 입니다. 정리하면서 일부러 다듬지 않은 것들:
 
 ### 영문 typo 가 그대로 남아있는 주석
 
