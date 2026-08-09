@@ -1,5 +1,7 @@
 # MedQueue — 대형병원 실시간 대기 정보 제공 애플리케이션
 
+🇰🇷 한국어 · 🇬🇧 [English](README.en.md)
+
 > 환자가 진료실 앞에 묶여있지 않아도 자신의 진료 순번을 실시간으로 확인할 수 있게 하는 모바일/데스크탑 애플리케이션. 2024-1 학기 의료IT공학과 *"설계 및 프로젝트 기본"* 수업에서 5인 팀으로 진행한 학부 팀 프로젝트입니다.
 
 ![Status](https://img.shields.io/badge/status-archived-lightgrey) ![Year](https://img.shields.io/badge/year-2024--1-blue) ![Platform](https://img.shields.io/badge/platform-Android%20%2B%20UWP-success) ![Stack](https://img.shields.io/badge/Xamarin.Forms-deprecated-orange) ![Backend](https://img.shields.io/badge/Firebase-Realtime%20DB-yellow)
