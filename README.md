@@ -200,21 +200,7 @@ MS Project 로 관리한 학기 일정 간트차트. 최종 완료율 **100%** (
 
 ## ✍️ 코드
 
-이 레포의 코드는 *완성된 결과 코드* 가 아니라 *학부 2학년 학생이 처음 모바일/Firebase 를 만지며 남긴 흔적* 입니다. 정리하면서 일부러 다듬지 않은 것들:
-
-### 영문 typo 가 그대로 남아있는 주석
-
-```csharp
-// MainPage.xaml.cs L37
-frameOpt.IsVisible = false;   //// 수정 --> Ture에서 False로 수정
-//                                          ↑ True 의 typo
-
-// Search.xaml.cs L96
-// Picker의 SelectecIndexChanged이벤트가 작동하는 메소드
-//                ↑ SelectedIndexChanged 의 typo
-```
-
-`Ture`, `Selectec` — 학부생이 한 학기 안에 처음 다뤄본 기술을 정직하게 학습한 흔적입니다. 결과만 완벽하게 다듬는 대신, **그 자체로 의미 있는 자기 학습의 기록**이라고 생각해서 보존했습니다.
+코드에는 본인이 동작을 풀어 적어 둔 한국어 주석이 남아 있습니다.
 
 ### "이 코드는 무엇을 하는가" 를 풀어서 적어둔 한국어 주석
 

@@ -200,21 +200,7 @@ Next steps proposed on presentation slide 23:
 
 ## ✍️ Code
 
-The code in this repo is not a *polished final product* — it is the trail left by *an undergraduate sophomore touching mobile/Firebase for the first time*. Things deliberately left unpolished during cleanup:
-
-### Comments with English typos preserved as is
-
-```csharp
-// MainPage.xaml.cs L37
-frameOpt.IsVisible = false;   //// Fix --> changed from Ture to False
-//                                          ↑ typo for True
-
-// Search.xaml.cs L96
-// Method that runs on the Picker's SelectecIndexChanged event
-//                ↑ typo for SelectedIndexChanged
-```
-
-`Ture`, `Selectec` — traces of an undergraduate honestly learning a technology handled for the first time within one semester. Rather than polishing only the result to perfection, I preserved them because they are **a record of self-learning that is meaningful in itself**.
+The code keeps Korean comments in which I spelled out what each part does.
 
 ### Korean comments spelling out "what does this code do"
 
