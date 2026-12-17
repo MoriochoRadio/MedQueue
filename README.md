@@ -1,285 +1,134 @@
-# MedQueue — 대형병원 실시간 대기 정보 제공 애플리케이션
+<img src="docs/readme/banner.png" width="100%" alt="MedQueue — 병원 대기 순번 앱. 순번 실시간 확인, 예상 대기 시간 계산, 2024-1 설계교과목 성과전시회 우수상">
 
-🇰🇷 한국어 · 🇬🇧 [English](README.en.md)
+<div align="center">
 
-> 환자가 진료실 앞에 묶여있지 않아도 자신의 진료 순번을 실시간으로 확인할 수 있게 하는 모바일/데스크탑 애플리케이션. 2024-1 학기 의료IT공학과 *"설계 및 프로젝트 기본"* 수업에서 5인 팀으로 진행한 학부 팀 프로젝트입니다.
+![C#](https://img.shields.io/badge/C%23-512BD4?logo=dotnet&logoColor=white) ![Xamarin.Forms](https://img.shields.io/badge/Xamarin.Forms-5.0-3498DB?logo=xamarin&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-Realtime_DB-DD2C00?logo=firebase&logoColor=white) ![Android](https://img.shields.io/badge/Android-34A853?logo=android&logoColor=white) ![Award](https://img.shields.io/badge/성과전시회-우수상_(2024--1)-1A5FB4)
 
-![Status](https://img.shields.io/badge/status-archived-lightgrey) ![Year](https://img.shields.io/badge/year-2024--1-blue) ![Platform](https://img.shields.io/badge/platform-Android%20%2B%20UWP-success) ![Stack](https://img.shields.io/badge/Xamarin.Forms-deprecated-orange) ![Backend](https://img.shields.io/badge/Firebase-Realtime%20DB-yellow)
+**한국어** | [English](README.en.md)
 
+</div>
 
-> 2024학년도 1학기 의료IT공학과 성과 전시회 출품
+> [!IMPORTANT]
+> 학부 수업 팀 프로젝트입니다. 2024년 6월 완성 시점의 코드를 그대로 보관한 저장소이고, 병원 시스템과 연결한 서비스가 아니라 학습용 시제품입니다.
 
----
+## 한눈에 보기
 
-## ⚠ 빌드 상태에 관하여
+<table>
+<tr><th width="110" align="left">기획 의도</th><td>진료실 앞 모니터에 내 이름이 뜨기만 기다리지 않고, 휴대폰으로 순번을 실시간 확인하게 하자</td></tr>
+<tr><th align="left">기간 · 인원</th><td>2024.03.04 ~ 06.21 (15주) · 5인 팀 · 건양대학교 의료IT공학과 설계및프로젝트기본Ⅰ</td></tr>
+<tr><th align="left">기술</th><td>C# · Xamarin.Forms · Firebase Realtime Database</td></tr>
+<tr><th align="left">내 역할</th><td><b>ENG — 대기 순번 · 예상 대기 시간 계산(C#) · Firebase 실시간 DB 연동 · DB 구조 공동 설계 · 요구사항 분석서 · UML 작성</b></td></tr>
+<tr><th align="left">주요 결과</th><td>관리자가 대기열을 바꾸면 <b>환자 휴대폰의 순번과 예상 대기 시간이 바로 바뀌는 앱</b>을 15주에 완성<br><b>설계교과목 성과전시회 우수상</b> (2024-1)</td></tr>
+</table>
 
-본 프로젝트는 2024-1 학기 당시 **Xamarin.Forms** 로 개발되었습니다. 2024년 5월부로 Microsoft 의 공식 지원이 종료되어 (Xamarin.Forms 는 .NET MAUI 로 후속되었습니다), **최신 Visual Studio 환경에서는 더 이상 빌드되지 않습니다.**
+<p align="center">
+<a href="#1-왜-만들었나">왜 만들었나</a> ·
+<a href="#2-무엇을-하나">무엇을 하나</a> ·
+<a href="#3-어떻게-만들었나">어떻게 만들었나</a> ·
+<a href="#4-결과와-한계">결과와 한계</a> ·
+<a href="#5-리뷰">리뷰</a> ·
+<a href="#코드와-실행">코드와 실행</a>
+</p>
 
-본 레포는 학습 결과물의 **아카이브** 입니다. 코드 자체의 구조와 의사결정, 그리고 실시간 동기화·멀티플랫폼 빌드 등을 처음 직접 손으로 시도한 흔적을 보존·공유하는 것이 목적입니다.
+## 1. 왜 만들었나
 
-코드 안의 Firebase 자격증명(`<FIREBASE_AUTH_SECRET>`, `<ADMIN_PASSWORD>` 등) 은 모두 학습용 더미로 치환되어 있으며, 원본 자격증명은 Firebase 콘솔에서 회수·무력화되었습니다.
+큰 병원에서는 진료실 앞 모니터에 이름이 뜰 때까지 자리를 떠나기 어렵습니다. 언제 불릴지 몰라, 잠깐 매점에 다녀오는 것도 순서를 놓칠까 불안합니다.
 
----
-
-## 📚 프로젝트 컨텍스트
-
-| 항목 | 내용 |
-|---|---|
-| **시기** | 2024학년도 1학기 (개발 완료: 2024-06-17) |
-| **소속** | 건양대학교 의료IT공학과 |
-| **과목** | 설계 및 프로젝트 기본 |
-| **지도교수** | 송기원 |
-| **팀명** | 대기UP (5인) |
-| **모티브** | 건양대학교병원 모바일 어플리케이션 |
-| **본인 (KimTaeKyoung) 역할** | **ENG1** — 프로젝트 설계 및 제작 / 애플리케이션 수정 및 관리 / 시스템 아키텍처 및 UML 제작 |
-| **본인 작성 산출물** | 요구사항분석서 (7p, 단독) + 기본설계서 (14p, 공저) + 상세설계서 (19p, 공저) = **40p** |
-
----
-
-## ❓ 문제 정의
-
-> *"한 시간을 기다렸다. 진료는 3분 만에 끝났다."*
-> — 메디포뉴스, 2014.01.16
-
-![Problem](assets/screenshots/problem_long_wait.png)
-
-대형병원 쏠림 현상이 심해지면서 환자들 사이에 *"대기 1시간, 진료 3분"* 이라는 말이 나올 정도로 진료 대기에 대한 불만이 커지고 있습니다. 대형병원은 *"대기 순서 알림 문자"* 서비스를 일부 지원하지만 — **실시간으로 변동되는 대기열을 확인할 수 없기 때문에**, 환자는 결국 진료실 앞 모니터에서 눈을 떼지 못한 채 대기해야 합니다.
-
-긴 대기 중에 *"자기 순서를 놓칠까봐 자리를 못 떠나는 환자들"* — 이 공간적 제약이 우리 팀이 풀어보려 한 문제입니다.
-
----
-
-## 💡 솔루션
-
-![Solution](assets/screenshots/solution_overview.png)
-
-> *"언제 어디서든 실시간으로 대기열 정보를 제공해, 환자들을 공간적 제약(모니터 앞)에서 해방시키자."*
-
-| 문제 (Problem) | 해결 (Solution) |
-|---|---|
-| 진료실 앞 모니터에 의존해야 함 | 모바일 앱에서 실시간 확인 |
-| 자리 못 떠남 (공간 제약) | 어디서든 본인 순번 추적 가능 |
-| 변동되는 대기열을 모름 | Firebase Realtime DB 로 즉시 동기화 |
-
----
-
-## 🛠️ 기술 스택
-
-**언어 / 프레임워크**
-- C# + XAML
-- **Xamarin.Forms 5.0.0** (Android + UWP 두 헤드 동시 개발 — 멀티플랫폼)
-
-**주요 라이브러리** (`LoginDesign3.csproj`)
-- `Xamarin.Forms 5.0.0.2196`, `Xamarin.Essentials 1.7.0`, `Xamarin.Forms.PancakeView 2.3.0.759`
-- `FirebaseDatabase.net 4.2.0`, `FireSharp 2.0.4`, `Plugin.FirebaseAuth 4.1.0`
-- `Microsoft.UI.Xaml 2.4.3` (UWP), `AndroidSdk 0.9.0`
-
-**백엔드 / 데이터**
-- **Firebase Realtime Database** — 환자·관리자 정보, 대기열 상태 실시간 동기화
-
-**개발 도구**
-- Visual Studio 2022
-
----
-
-## 🤔 왜 이렇게 만들었나 — 기술 선택 Q&A
-
-**Q. 왜 C# (Xamarin.Forms) 인가?**
-환자용 모바일 (Android) 과 데스크탑 (UWP) 두 헤드를 한 학기 안에 모두 만들어야 했는데, Xamarin.Forms 는 C# + XAML 단일 코드베이스로 두 플랫폼을 동시에 빌드할 수 있었기 때문입니다. 당시 (2024-1) 에는 아직 공식 지원 중인 스택이었고, 지원 종료 (2024-05) 는 학기 말과 겹쳐 일어났습니다.
-
-**Q. 왜 Firebase Realtime DB 인가?**
-대기열은 수시로 변하는 데이터라, 요청할 때만 갱신되는 방식이 아니라 **변경이 즉시 구독자 화면에 밀려오는 실시간 동기화** 가 필요했습니다. 별도 서버 구축 없이 이를 제공하는 Firebase Realtime DB 를 택했고, [`study-windows-programming` 의 `022_FireBase` 챕터](https://github.com/MoriochoRadio/study-windows-programming) 에서 이미 다뤄본 스택이라는 점도 학기 일정 안에서 유리했습니다.
-
-**Q. 왜 환자 / 관리자 두 액터로 분리했나?**
-유스케이스 분석 결과 두 액터의 요구가 달랐기 때문입니다 — 환자는 검색·본인 순번 추적 등 *조회 중심*, 관리자는 대기열 등록·갱신 등 *관리 중심*. 그래서 유스케이스 다이어그램 단계부터 두 액터를 분리하고, 로그인 후 메인 화면도 관리자/환자로 자동 분기하도록 설계했습니다.
-
----
-
-## 🏗️ 시스템 설계
-
-### 유스케이스 다이어그램
-
-![Usecase Diagram](assets/architecture/usecase_diagram.png)
-
-두 액터로 분리해 설계했습니다:
-
-- **환자**: 사용자관리서비스 / 환자정보서비스 / 검색서비스 / 대기열관리서비스 / 대기열정보제공서비스
-- **관리자**: 사용자관리서비스 / 병원정보서비스 / 대기열관리서비스
-
-UML 의 `include`/`extend` 관계로 *"검색 → 대기열 정보 확인"* 같은 사용자 흐름을 명시했습니다.
-
-### 시스템 아키텍처
-
-![System Architecture](assets/architecture/system_architecture.png)
-
-Xamarin.Forms 의 크로스플랫폼 구조를 5 계층으로 정리했습니다:
-
-```
-[ Applications ]    ← MedQueue (본 프로젝트가 직접 구현한 부분)
-[ Framework    ]    ← Xamarin.Forms + Firebase SDK
-[ Library      ]    ← 플랫폼 공통 라이브러리
-[ Runtime      ]    ← Android Runtime / .NET
-[ OS           ]    ← Android / Windows 10 (UWP)
-```
-
----
-
-## ✨ 주요 기능
-
-| # | 화면 | 흐름 |
+| 문제 | 지금은 | 이 프로젝트는 |
 |---|---|---|
-| 1 | 로그인 / 회원가입 | 환자번호 + 비밀번호 인증 → 신규는 6단계 회원가입 |
-| 2 | 메인 페이지 | 로그인 전/후로 화면 자동 분기 (관리자/환자/비로그인) |
-| 3 | 정보수정 · 검색 | 진료과별 의사 검색 + 대기열 직접 진입 |
-| 4 | **대기열 페이지** ⭐ | 본인 순번 하이라이트 + 알림 옵션 + 관리자 화면 |
+| **기다리는&nbsp;곳** | 진료실 앞 모니터가 보이는 자리를 지켜야 함 | 휴대폰으로 어디서든 대기열을 확인 |
+| **순번&nbsp;변화** | 일부 병원의 대기 순서 알림 문자로는 바뀌는 대기열을 볼 수 없음 | 대기열이 바뀌면 앱 화면에 바로 반영 |
+| **남은&nbsp;시간** | 얼마나 더 기다릴지 알 수 없음 | 내 순번으로 예상 대기 시간을 계산해 표시 |
 
-### 화면 시나리오
+## 2. 무엇을 하나
 
-| | |
+환자는 로그인한 뒤 진료의를 찾아 대기열에서 내 순번을 보고, 관리자는 그 대기열을 관리합니다.
+
+<img src="docs/readme/flow.png" width="100%" alt="앱 화면 네 장. 환자가 쓰는 화면은 1 로그인(아이디와 비밀번호), 2 회원가입(처음이면 환자 정보 등록), 3 내 순번 확인(내 차례 강조와 예상 대기 시간). 관리자가 쓰는 화면은 4 대기열 관리(환자 추가와 진료 시간 입력)">
+
+| 쓰는 사람 | 할 수 있는 일 |
 |---|---|
-| **① 로그인 · 회원가입** | **② 메인 (로그인 분기)** |
-| ![UI 1](assets/screenshots/ui_scenario_01_login.png) | ![UI 2](assets/screenshots/ui_scenario_02_main.png) |
-| **③ 정보수정 · 검색** | **④ 대기열 (실시간 동기화)** |
-| ![UI 3](assets/screenshots/ui_scenario_03_edit_search.png) | ![UI 4](assets/screenshots/ui_scenario_04_queue.png) |
+| **환자** | 진료과 · 진료의 검색 → 대기열에서 내 순번과 예상 대기 시간 확인 → 몇 번째가 되면 알릴지 설정 |
+| **관리자** | 대기열에 환자 추가 · 삭제, 환자 1명당 진료 시간 입력, 공지사항 등록 |
 
----
+## 3. 어떻게 만들었나
 
-## 👤 본인 기여 (KimTaeKyoung · ENG1)
+따로 서버를 두지 않고, 앱이 Firebase 실시간 DB를 바로 읽고 씁니다. 관리자가 넣은 값이 환자 화면에 닿기까지의 흐름에서 내가 맡은 부분은 아래와 같습니다.
 
-팀 프로젝트이므로 본인이 직접 담당·작성한 부분을 명확히 구분합니다.
-
-### 1) 산출물 작성 — 40 페이지
-
-![Outputs Table](assets/screenshots/outputs_deliverables_table.png)
-
-
-| # | 산출물 | 단계 | 분량 | 비고 |
-|---|---|---|---|---|
-| 6 | **요구사항분석서** | 분석 | 7p | 단독 저자 |
-| 11 | **기본설계서** | 설계 | 14p | 공저 (◯◯◯ 와 함께) |
-| 12 | **상세설계서** | 설계 | 19p | 공저 (◯◯◯ 와 함께) |
-
-→ 이 3건을 단일 PDF 로 묶은 자료: 📄 **[`docs/deliverables_authored_by_kim_taekyoung.pdf`](docs/deliverables_authored_by_kim_taekyoung.pdf)** (40p)
-
-### 2) 시스템 아키텍처 및 UML 제작
-
-발표 슬라이드 4 의 본인 역할 명세 그대로 — 위 *시스템 설계* 섹션의 유스케이스 다이어그램과 5계층 아키텍처를 직접 제작했습니다.
-
-
----
-
-## 📅 프로젝트 일정
-
-![Gantt Chart](assets/gantt_chart.png)
-
-MS Project 로 관리한 학기 일정 간트차트. 최종 완료율 **100%** (발표 slide 7 기준).
-
----
-
-## 🧪 테스트 결과
-
-![Integration Test](assets/screenshots/result_integration_test.png)
-
-6 페이지 (로그인 / 회원가입 / 메인 / 정보수정 / 검색 / 대기열) 통합 시험 — 전체 이상 없음.
-
----
-
-## 🔭 향후 개발 계획 (당시 발표 기준)
-
-![Future Plans](assets/screenshots/retrospective_future_plans.png)
-
-발표 slide 23 에서 제안한 다음 단계:
-
-- 모티브가 된 **건양대학교병원 어플** 에 본 기능을 통합
-- **푸쉬 알림 기능** — 앱을 실행하지 않아도 대기열 상황 수신
-- **관리자용 대기열 페이지를 웹사이트로 제작** — 현재는 모바일/UWP 헤드만
-
-> 위 계획들은 학기 종료로 구현되지 않았으며, Xamarin.Forms 지원 종료로 본 코드 베이스에 직접 이어가지는 않습니다. 다만 *"실시간 동기화 + 알림 + 멀티 디바이스"* 라는 사고는 이후 다른 프로젝트로 이어졌습니다 (아래 회고 참조).
-
----
-
-## ✍️ 코드
-
-코드에는 본인이 동작을 풀어 적어 둔 한국어 주석이 남아 있습니다.
-
-### "이 코드는 무엇을 하는가" 를 풀어서 적어둔 한국어 주석
-
-```csharp
-// Search.xaml.cs L102
-// SearchBar와 Picker의 이벤트가 발생했을 때
-// 이벤트의 조건에 맞게 ListView가 수정되는 메소드
-
-// JoinPage.xaml.cs L52~55
-// 회원가입 처리 등을 수행한 후
-// 로그인 페이지로 이동
-// 현재 페이지(회원가입 페이지)를 스택에서 제거
-
-// Queue.xaml.cs L87
-// 로그인한 사용자의 환자번호와 일치하는 환자를 선택
+```mermaid
+flowchart LR
+    AD[관리자 화면<br/>환자 추가 · 진료 시간 입력] --> DB[(Firebase 실시간 DB<br/>진료과 › 진료의 › 대기열)]
+    DB --> SY[실시간 연동<br/>값이 바뀌면 앱이 바로 받음]
+    SY --> CA[내 순번 찾기<br/>예상 대기 시간 계산]
+    CA --> UI[환자 화면<br/>내 차례 강조 · 알림]
+    classDef mine fill:#FFFFFF,stroke:#C8322B,stroke-width:3px,color:#C8322B
+    classDef shared fill:#FFFFFF,stroke:#C8322B,stroke-width:2px,stroke-dasharray:5 3,color:#2B3038
+    classDef plain fill:#FFFFFF,stroke:#9AA0A8,stroke-width:1px,color:#2B3038
+    class SY,CA mine
+    class DB shared
+    class AD,UI plain
 ```
 
-코드의 *"이게 뭐 하는 거지"* 를 본인이 본인에게 설명하면서 익혀나간 흔적들입니다.
+<p align="center"><sub>빨간 굵은 테두리 = 내가 맡은 부분 · 빨간 점선 = 다른 개발 담당과 함께 설계한 부분 · 회색 = 화면 (디자인은 팀원)</sub></p>
 
----
+**내가 한 일**
 
-## 📂 자료실
+- **대기 순번 · 예상 대기 시간 계산** — 대기열에서 로그인한 환자의 자리를 찾아 강조하고, 내 순번에 환자 1명당 진료 시간을 곱해 예상 대기 시간을 보여 주도록 C#으로 짰습니다.
+- **Firebase 실시간 DB 연동** — 대기열 · 진료 시간 · 공지사항 값이 바뀌면 앱이 바로 받아 화면을 다시 그리도록 연결했습니다. DB 구조(진료과 › 진료의 › 대기열)는 다른 개발 담당과 함께 설계했습니다.
+- **요구사항 분석서 · UML** — 요구사항 분석서(7쪽)를 쓰고, StarUML로 유스케이스 다이어그램과 5계층 아키텍처 다이어그램을 그렸습니다. 기본 · 상세 설계서(33쪽)는 다른 개발 담당과 함께 썼습니다.
 
-| 자료 | 경로 | 분량 |
-|---|---|---|
-| 📄 본인 작성 산출물 (요구사항·기본설계·상세설계) | [`docs/deliverables_authored_by_kim_taekyoung.pdf`](docs/deliverables_authored_by_kim_taekyoung.pdf) | 40p |
-| 📄 전체 산출물 통합본 (팀원 PII 마스킹) | [`docs/deliverables_full_redacted.pdf`](docs/deliverables_full_redacted.pdf) | 164p |
-| 🎤 최종 발표 자료 | [`docs/presentation_final_redacted.pptx`](docs/presentation_final_redacted.pptx) | 29 슬라이드 |
-| 🎯 성과 전시회 판넬 | [`docs/exhibition_panel_redacted.pptx`](docs/exhibition_panel_redacted.pptx) | 1 슬라이드 |
-| 📝 수정 내역 메모 | [`docs/revision_history.docx`](docs/revision_history.docx) | — |
+<img src="docs/readme/wait_time.png" width="100%" alt="왼쪽은 환자 화면의 대기열. 네 명 중 세 번째인 내 차례가 주황색으로 강조되어 있다. 오른쪽 위는 계산식: 내 순번 3번째 곱하기 1명당 진료 시간 5분은 예상 대기 시간 15분. 아래는 세 단계. 1 관리자가 환자를 대기열에 추가하면 Firebase 실시간 DB의 값이 바뀜. 2 환자 앱이 바뀐 대기열을 바로 받아 새로 고치지 않아도 순번이 바뀜. 3 내 차례가 가까워지면 앱 안에서 알림">
 
-> 발표 자료의 슬라이드 1, 4, 26 과 판넬 슬라이드 1 에는 본인을 제외한 팀원 4 인의 이름이 `◯◯◯` 로 마스킹되어 있습니다. 본인 (김태경) 이름과 GitHub URL 은 그대로 두었습니다.
+<p align="center"><sub>예상 대기 시간 — 내 순번에 환자 1명당 진료 시간을 곱합니다.</sub></p>
 
----
+<table>
+<tr><th width="70" align="left">상황</th><td>개발 도중에야 아이디 중복 확인이나 비밀번호 찾기처럼 사용자에게 꼭 필요한 기능이 요구사항에 빠진 것을 알았습니다.</td></tr>
+<tr><th align="left">한 일</th><td>빠진 기능을 넣어 요구사항 분석서를 다시 쓰고, 설계서도 그에 맞춰 고쳤습니다.</td></tr>
+<tr><th align="left">결과</th><td>두 기능이 회원가입 · 로그인 화면에 들어갔습니다. <b>개발 전에 요구사항을 사용자 입장에서 빠짐없이 적어 두어야 한다</b>는 것을 배웠습니다.</td></tr>
+</table>
 
-## 📚 참고 자료 (당시 인용한 기사)
+## 4. 결과와 한계
 
-- 배준열, *"대기시간 얼마 남았나" 스마트폰 앱으로 확인*, 메디포뉴스, 2014.01.16
-- 최수상, *대학병원 비상체제 돌입 — 환자 감소에 외래 진료까지 마비 우려*, 파이낸셜뉴스, 2024.03.10
+| 항목 | 결과 |
+|---|---|
+| 앱 | 로그인 · 회원가입 · 검색 · 대기열(환자 · 관리자) 화면까지 **Android 앱으로 완성** |
+| 실시간 순번 | 관리자가 대기열을 바꾸면 환자 화면의 **순번과 예상 대기 시간이 바로 바뀜** |
+| 시험 | 통합 시험 6개 화면 · 41개 항목 **이상 없음** (최종 발표 자료) |
+| 수상 | 2024-1 설계교과목 성과전시회 **우수상** |
+| 문서 | 산출물 164쪽 (그중 내가 쓴 것 40쪽) · 발표 자료 29장 |
 
----
+> [!WARNING]
+> **한계** — 예상 대기 시간은 실제 진료 시간을 잰 값이 아니라, 관리자가 넣은 1명당 시간에 순번을 곱한 값입니다. 알림은 앱을 켜 둔 동안에만 뜨고, 앱을 꺼 두어도 오는 푸시 알림은 만들지 못했습니다. 대기열도 병원 접수 시스템에서 오는 것이 아니라 관리자가 손으로 넣습니다.
 
-## ✍️ 회고
+## 5. 리뷰
 
-대형병원의 긴 대기 시간이라는 의료 현장의 실제 불편을, *"환자가 진료실 앞에 묶여있지 않아도 되도록"* 풀어보려 한 첫 시도였습니다. 이 과정에서:
+건강검진 날 기다린 불편을 풀려고 만든 첫 앱으로, **병원을 찾는 사람들을 돕는 개발자가 되겠다**는 마음이 생겼습니다.
 
-- **Firebase Realtime DB 의 실시간 동기화** — 학습 단계에서는 [`study-windows-programming`의 `022_FireBase` 챕터](https://github.com/MoriochoRadio/study-windows-programming)에서 학생 정보 CRUD 만 만져봤던 게, 본 프로젝트에서 *"대기열 상태가 실시간으로 변하는 화면"* 으로 확장되었습니다.
-- **Xamarin.Forms 의 멀티플랫폼 빌드** — 같은 코드로 Android 와 UWP 두 헤드를 동시에 개발하는 경험을 처음 손으로 익혔습니다.
-- **팀 협업 안의 본인 역할** — 5인 팀(PM/CM/QA/ENG×2)에서 ENG1 으로서, 산출물 40 페이지(요구사항·설계서) 작성과 시스템 아키텍처·UML 제작을 담당했습니다. 코드 안의 `////수정` 다섯 마커와 `수정 내역.docx` 의 메모는 *"한 번에 완성되지 않은 코드"* 의 진실한 흔적입니다.
+**다시 한다면** 로그인 같은 기본 기능부터 사용자 입장에서 목록을 만들고 개발을 시작하겠습니다.
 
-이 경험은 이후의 프로젝트들로 이어졌습니다:
+## 코드와 실행
 
-- [`ElderCaringApp`](https://github.com/MoriochoRadio/ElderCaringApp) — *"환자 카드 + 실시간 모니터링"* UX 가 *"보호자가 노인 상태를 모니터링"* 으로 확장
-- [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) — 실시간 위치/상태 표시 UI 패턴
-- [`AI_Lung_1`](https://github.com/MoriochoRadio/AI_Lung_1), `sperm-ai`, `seed-project` — *"의료의 문제를 직접 풀어본다"* 는 출발점이 *"의료 + AI"* 로 확장
+| 위치 | 내용 |
+|---|---|
+| [`src/LoginDesign3/`](src/LoginDesign3/) | 앱 공통 코드 (C# · XAML) — 대기열은 `Userqueue.xaml.cs`(환자) · `Queue.xaml.cs`(관리자) |
+| [`src/LoginDesign3.Android/`](src/LoginDesign3.Android/) | Android 실행 프로젝트 |
+| [`src/LoginDesign3.UWP/`](src/LoginDesign3.UWP/) | Windows(UWP) 실행 프로젝트 |
 
-Xamarin.Forms 자체는 2024년 5월에 공식 지원이 끝나 본 레포는 더 이상 빌드되지 않는 아카이브가 되었지만, **여기서 익힌 의료 도메인의 사고 — *"환자의 실제 불편을 코드로 푼다"* — 는 이후 모든 프로젝트의 기반이 되었습니다.**
+2024년 6월 완성 시점의 코드이고, Firebase 키는 자리표시자로 바꿔 두었습니다. Xamarin.Forms는 2024년 5월에 공식 지원이 끝나, 지금 환경에서 빌드되는지는 확인하지 못했습니다.
 
----
+## 더 보기
 
-## 🗂️ 관련 레포
+| 문서 | 내용 |
+|---|---|
+| [프로젝트&nbsp;기록&nbsp;전체](docs/프로젝트_기록.md) | 이전 README 전체 (문제 정의 · 기술 선택 Q&A · 시스템 설계 · 일정 · 시험 결과 · 회고) |
+| [내가&nbsp;쓴&nbsp;산출물](docs/deliverables_authored_by_kim_taekyoung.pdf) | 요구사항 분석서 · 기본 설계서 · 상세 설계서 (40쪽) |
+| [전체&nbsp;산출물](docs/deliverables_full_redacted.pdf) · [발표&nbsp;자료](docs/presentation_final_redacted.pptx) | 산출물 164쪽 · 발표 29장 |
+| [성과전시회&nbsp;판넬](docs/exhibition_panel_redacted.pptx) | 전시회에 낸 판넬 1장 |
 
-### 이 프로젝트가 가능했던 기반 학습
-- [`study-windows-programming`](https://github.com/MoriochoRadio/study-windows-programming) — `022_FireBase`, `025_SensorMonitering`, `033_Mysql` 챕터
-- [`study-java`](https://github.com/MoriochoRadio/study-java) — OOP·인터페이스
-- [`study-algorithms`](https://github.com/MoriochoRadio/study-algorithms) — 자료구조
+## 팀
 
-### 이 프로젝트가 이어진 다음 단계
-- [`ElderCaringApp`](https://github.com/MoriochoRadio/ElderCaringApp) — 노인 케어 모니터링
-- [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) — 학생 안전 RFID
-- [`AI_Lung_1`](https://github.com/MoriochoRadio/AI_Lung_1) — 폐 의료 영상 AI
-- [`seed-project`](https://github.com/MoriochoRadio/seed-project) — 캡스톤 (현재 진행 중)
-
----
-
-## License
-
-[`LICENSE.md`](LICENSE.md) 참조. 본 레포는 학부 팀 프로젝트의 학습 결과물을 포트폴리오 목적으로 공개한 것이며, 상업적 이용은 팀 합의가 필요합니다.
-
----
-
-*Author: [MoriochoRadio](https://github.com/MoriochoRadio) (KimTaeKyoung) · 건양대학교 의료IT공학과*
+| 역할 | 맡은 일 |
+|---|---|
+| **ENG 김태경** | **대기 순번 · 예상 대기 시간 계산, Firebase 실시간 DB 연동, 요구사항 분석서 · UML 작성** |
+| 팀원 4명 (PM · CM · QA · ENG) | 일정 관리, 문서 · 형상 관리, 시험 · 시연 영상, 화면 디자인 |
+| 함께 | Firebase DB 구조 설계, 기본 · 상세 설계서 |

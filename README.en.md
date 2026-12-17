@@ -1,285 +1,134 @@
-# MedQueue — Real-Time Queue Information Application for Large Hospitals
+<img src="docs/readme/banner_en.png" width="100%" alt="MedQueue — hospital queue app. Live queue position, expected wait time, Excellence Award at the 2024 Spring design course exhibition">
 
-🇰🇷 [한국어](README.md) · 🇬🇧 English
+<div align="center">
 
-> A mobile/desktop application that lets patients check their consultation queue number in real time without being tied to the waiting area in front of the exam room. An undergraduate team project carried out by a 5-person team in the 2024 Spring course *"Design and Project Fundamentals"* in the Department of Medical IT Engineering.
+![C#](https://img.shields.io/badge/C%23-512BD4?logo=dotnet&logoColor=white) ![Xamarin.Forms](https://img.shields.io/badge/Xamarin.Forms-5.0-3498DB?logo=xamarin&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-Realtime_DB-DD2C00?logo=firebase&logoColor=white) ![Android](https://img.shields.io/badge/Android-34A853?logo=android&logoColor=white) ![Award](https://img.shields.io/badge/Exhibition-Excellence_Award_(2024--1)-1A5FB4)
 
-![Status](https://img.shields.io/badge/status-archived-lightgrey) ![Year](https://img.shields.io/badge/year-2024--1-blue) ![Platform](https://img.shields.io/badge/platform-Android%20%2B%20UWP-success) ![Stack](https://img.shields.io/badge/Xamarin.Forms-deprecated-orange) ![Backend](https://img.shields.io/badge/Firebase-Realtime%20DB-yellow)
+[한국어](README.md) | **English**
 
+</div>
 
-> Exhibited at the 2024 Spring Department of Medical IT Engineering achievements exhibition
+> [!IMPORTANT]
+> An undergraduate course team project. This repository keeps the code as it was when finished in June 2024, and it is a learning prototype, not a service connected to a hospital system.
 
----
+## At a glance
 
-## ⚠ About the Build Status
+<table>
+<tr><th width="130" align="left">Intent</th><td>Instead of waiting for your name to appear on the screen by the exam room, check your place in line on your phone in real time</td></tr>
+<tr><th align="left">Period · Team</th><td>Mar 4 – Jun 21, 2024 (15 weeks) · team of 5 · Konyang University, Dept. of Medical IT Engineering, Design and Project Basics I</td></tr>
+<tr><th align="left">Stack</th><td>C# · Xamarin.Forms · Firebase Realtime Database</td></tr>
+<tr><th align="left">My role</th><td><b>ENG — queue position · expected wait calculation (C#) · Firebase Realtime DB sync · co-design of the DB structure · requirements analysis · UML</b></td></tr>
+<tr><th align="left">Key results</th><td>Completed, in 15 weeks, an app where <b>the position and expected wait on the patient's phone change as soon as the admin changes the queue</b><br><b>Excellence Award at the design course exhibition</b> (2024 Spring)</td></tr>
+</table>
 
-This project was developed with **Xamarin.Forms** during the 2024 Spring semester. As of May 2024, official Microsoft support has ended (Xamarin.Forms was succeeded by .NET MAUI), so **it no longer builds in current Visual Studio environments.**
+<p align="center">
+<a href="#1-why-we-built-it">Why we built it</a> ·
+<a href="#2-what-it-does">What it does</a> ·
+<a href="#3-how-we-built-it">How we built it</a> ·
+<a href="#4-results-and-limits">Results and limits</a> ·
+<a href="#5-review">Review</a> ·
+<a href="#code-and-running-it">Code and running it</a>
+</p>
 
-This repository is an **archive** of learning outcomes. Its purpose is to preserve and share the structure and decisions in the code itself, and the traces of my first hands-on attempts at real-time synchronization and multi-platform builds.
+## 1. Why we built it
 
-The Firebase credentials in the code (`<FIREBASE_AUTH_SECRET>`, `<ADMIN_PASSWORD>`, etc.) have all been replaced with learning dummies, and the original credentials have been revoked and invalidated from the Firebase console.
+In a large hospital it is hard to leave your seat until your name shows up on the screen by the exam room. You never know when you will be called, so even a quick trip to the shop feels risky.
 
----
-
-## 📚 Project Context
-
-| Item | Details |
-|---|---|
-| **Period** | 2024 Spring semester (development completed: 2024-06-17) |
-| **Affiliation** | Dept. of Medical IT Engineering, Konyang University |
-| **Course** | Design and Project Fundamentals |
-| **Advisor** | Song Ki-won |
-| **Team name** | Daegi-UP ("Wait-UP", 5 members) |
-| **Motif** | The Konyang University Hospital mobile application |
-| **My (KimTaeKyoung) role** | **ENG1** — project design and implementation / application revision and management / system architecture and UML |
-| **Deliverables I authored** | Requirements analysis (7p, sole author) + basic design document (14p, co-authored) + detailed design document (19p, co-authored) = **40p** |
-
----
-
-## ❓ Problem Definition
-
-> *"I waited an hour. The consultation was over in 3 minutes."*
-> — Medifonews, 2014.01.16
-
-![Problem](assets/screenshots/problem_long_wait.png)
-
-As the concentration of patients at large hospitals intensifies, dissatisfaction with consultation waits has grown to the point where patients say *"one hour of waiting, three minutes of consultation."* Large hospitals partially support a *"queue notification text message"* service — but **because the constantly changing queue cannot be checked in real time**, patients end up waiting with their eyes glued to the monitor in front of the exam room.
-
-*"Patients who cannot leave their seats for fear of missing their turn"* during a long wait — this spatial constraint is the problem our team set out to solve.
-
----
-
-## 💡 Solution
-
-![Solution](assets/screenshots/solution_overview.png)
-
-> *"Provide real-time queue information anytime, anywhere, and free patients from the spatial constraint (in front of the monitor)."*
-
-| Problem | Solution |
-|---|---|
-| Dependent on the monitor in front of the exam room | Real-time checking in a mobile app |
-| Cannot leave the seat (spatial constraint) | Track your own queue number from anywhere |
-| Unaware of the changing queue | Instant synchronization via Firebase Realtime DB |
-
----
-
-## 🛠️ Tech Stack
-
-**Language / Framework**
-- C# + XAML
-- **Xamarin.Forms 5.0.0** (simultaneous development of Android + UWP heads — multi-platform)
-
-**Key libraries** (`LoginDesign3.csproj`)
-- `Xamarin.Forms 5.0.0.2196`, `Xamarin.Essentials 1.7.0`, `Xamarin.Forms.PancakeView 2.3.0.759`
-- `FirebaseDatabase.net 4.2.0`, `FireSharp 2.0.4`, `Plugin.FirebaseAuth 4.1.0`
-- `Microsoft.UI.Xaml 2.4.3` (UWP), `AndroidSdk 0.9.0`
-
-**Backend / Data**
-- **Firebase Realtime Database** — real-time synchronization of patient/admin information and queue state
-
-**Development tools**
-- Visual Studio 2022
-
----
-
-## 🤔 Why We Built It This Way — Technology Choice Q&A
-
-**Q. Why C# (Xamarin.Forms)?**
-We had to build both heads — patient mobile (Android) and desktop (UWP) — within a single semester, and Xamarin.Forms could build both platforms simultaneously from a single C# + XAML codebase. At the time (2024 Spring) it was still an officially supported stack, and the end of support (2024-05) coincided with the end of the semester.
-
-**Q. Why Firebase Realtime DB?**
-A queue is data that changes constantly, so we needed **real-time synchronization where changes are pushed to subscribers' screens immediately**, not a fetch-on-request model. We chose Firebase Realtime DB, which provides this without building a separate server, and the fact that it was a stack we had already handled in [the `022_FireBase` chapter of `study-windows-programming`](https://github.com/MoriochoRadio/study-windows-programming) was also an advantage within the semester schedule.
-
-**Q. Why split into two actors, patient / admin?**
-Because use-case analysis showed the two actors' needs differed — patients are *lookup-centric* (search, tracking their own number), admins are *management-centric* (registering and updating the queue). So we separated the two actors from the use-case diagram stage on, and designed the post-login main screen to branch automatically into admin/patient.
-
----
-
-## 🏗️ System Design
-
-### Use-case diagram
-
-![Usecase Diagram](assets/architecture/usecase_diagram.png)
-
-We designed with the two actors separated:
-
-- **Patient**: user management service / patient information service / search service / queue management service / queue information service
-- **Admin**: user management service / hospital information service / queue management service
-
-User flows such as *"search → check queue information"* were made explicit with UML `include`/`extend` relationships.
-
-### System architecture
-
-![System Architecture](assets/architecture/system_architecture.png)
-
-We organized Xamarin.Forms' cross-platform structure into 5 layers:
-
-```
-[ Applications ]    ← MedQueue (the part this project implemented directly)
-[ Framework    ]    ← Xamarin.Forms + Firebase SDK
-[ Library      ]    ← platform-common libraries
-[ Runtime      ]    ← Android Runtime / .NET
-[ OS           ]    ← Android / Windows 10 (UWP)
-```
-
----
-
-## ✨ Key Features
-
-| # | Screen | Flow |
+| Problem | Today | This project |
 |---|---|---|
-| 1 | Login / Sign-up | Patient number + password authentication → 6-step sign-up for new users |
-| 2 | Main page | Screen branches automatically pre/post login (admin/patient/not logged in) |
-| 3 | Profile edit · Search | Doctor search by department + direct entry into the queue |
-| 4 | **Queue page** ⭐ | Own queue number highlighted + notification option + admin view |
+| **Where&nbsp;you&nbsp;wait** | You have to stay where you can see the screen by the exam room | Check the queue from anywhere on your phone |
+| **Queue&nbsp;changes** | The queue-order text messages some hospitals send do not show the changing queue | The app screen updates as soon as the queue changes |
+| **Time&nbsp;left** | No way to know how much longer you will wait | Calculates and shows the expected wait from your position |
 
-### Screen scenarios
+## 2. What it does
 
-| | |
+The patient logs in, finds the doctor, and sees their place in that doctor's queue; the admin manages the queue.
+
+<img src="docs/readme/flow_en.png" width="100%" alt="Four app screens. Patient screens: 1 Log in (ID and password), 2 Sign up (register patient details), 3 My position (my turn highlighted and expected wait). Admin screen: 4 Manage queue (add patients and set minutes per patient)">
+
+| User | What they can do |
 |---|---|
-| **① Login · Sign-up** | **② Main (login branching)** |
-| ![UI 1](assets/screenshots/ui_scenario_01_login.png) | ![UI 2](assets/screenshots/ui_scenario_02_main.png) |
-| **③ Profile edit · Search** | **④ Queue (real-time sync)** |
-| ![UI 3](assets/screenshots/ui_scenario_03_edit_search.png) | ![UI 4](assets/screenshots/ui_scenario_04_queue.png) |
+| **Patient** | Search by department · doctor → see my position and expected wait in the queue → choose at which position to be alerted |
+| **Admin** | Add · remove patients in the queue, enter minutes per patient, post notices |
 
----
+## 3. How we built it
 
-## 👤 My Contribution (KimTaeKyoung · ENG1)
+There is no separate server; the app reads and writes the Firebase Realtime Database directly. In the flow from the value the admin enters to the patient's screen, my part is shown below.
 
-Since this was a team project, I clearly separate the parts I owned and wrote myself.
-
-### 1) Deliverables authored — 40 pages
-
-![Outputs Table](assets/screenshots/outputs_deliverables_table.png)
-
-
-| # | Deliverable | Phase | Length | Notes |
-|---|---|---|---|---|
-| 6 | **Requirements analysis** | Analysis | 7p | Sole author |
-| 11 | **Basic design document** | Design | 14p | Co-authored (with ◯◯◯) |
-| 12 | **Detailed design document** | Design | 19p | Co-authored (with ◯◯◯) |
-
-→ These 3 documents bundled into a single PDF: 📄 **[`docs/deliverables_authored_by_kim_taekyoung.pdf`](docs/deliverables_authored_by_kim_taekyoung.pdf)** (40p)
-
-### 2) System architecture and UML
-
-Exactly as specified in my role description on presentation slide 4 — I personally created the use-case diagram and the 5-layer architecture in the *System Design* section above.
-
-
----
-
-## 📅 Project Schedule
-
-![Gantt Chart](assets/gantt_chart.png)
-
-Semester Gantt chart managed with MS Project. Final completion rate **100%** (per presentation slide 7).
-
----
-
-## 🧪 Test Results
-
-![Integration Test](assets/screenshots/result_integration_test.png)
-
-Integration testing of 6 pages (login / sign-up / main / profile edit / search / queue) — no issues found overall.
-
----
-
-## 🔭 Future Development Plans (as presented at the time)
-
-![Future Plans](assets/screenshots/retrospective_future_plans.png)
-
-Next steps proposed on presentation slide 23:
-
-- Integrate this feature into the **Konyang University Hospital app**, which served as the motif
-- **Push notifications** — receive queue status without launching the app
-- **Build the admin queue page as a website** — currently only the mobile/UWP heads exist
-
-> These plans were not implemented as the semester ended, and with the end of Xamarin.Forms support they will not be continued directly on this codebase. However, the thinking behind *"real-time sync + notifications + multi-device"* carried on into later projects (see the retrospective below).
-
----
-
-## ✍️ Code
-
-The code keeps Korean comments in which I spelled out what each part does.
-
-### Korean comments spelling out "what does this code do"
-
-```csharp
-// Search.xaml.cs L102
-// When the SearchBar and Picker events fire,
-// the method that updates the ListView according to the event's conditions
-
-// JoinPage.xaml.cs L52~55
-// After handling the sign-up and so on,
-// navigate to the login page
-// Remove the current page (sign-up page) from the stack
-
-// Queue.xaml.cs L87
-// Select the patient whose patient number matches the logged-in user's
+```mermaid
+flowchart LR
+    AD[Admin screen<br/>add patient · set minutes] --> DB[(Firebase Realtime DB<br/>department › doctor › queue)]
+    DB --> SY[Real-time sync<br/>the app receives changes at once]
+    SY --> CA[Find my position<br/>calculate expected wait]
+    CA --> UI[Patient screen<br/>highlight my turn · alert]
+    classDef mine fill:#FFFFFF,stroke:#C8322B,stroke-width:3px,color:#C8322B
+    classDef shared fill:#FFFFFF,stroke:#C8322B,stroke-width:2px,stroke-dasharray:5 3,color:#2B3038
+    classDef plain fill:#FFFFFF,stroke:#9AA0A8,stroke-width:1px,color:#2B3038
+    class SY,CA mine
+    class DB shared
+    class AD,UI plain
 ```
 
-Traces of me learning by explaining to myself *"what is this code doing"* (comments translated to English above).
+<p align="center"><sub>Thick red border = my part · dashed red = designed together with the other developer · gray = screens (design by a teammate)</sub></p>
 
----
+**What I did**
 
-## 📂 Archive
+- **Queue position · expected wait** — In C#, found the logged-in patient's place in the queue, highlighted it, and showed the expected wait as my position times the minutes per patient.
+- **Firebase Realtime DB sync** — Connected the app so that when the queue · minutes · notice values change, it receives them at once and redraws the screen. I designed the DB structure (department › doctor › queue) together with the other developer.
+- **Requirements analysis · UML** — Wrote the requirements analysis (7 pages) and drew the use case diagram and the 5-layer architecture diagram in StarUML. I co-wrote the basic · detailed design documents (33 pages) with the other developer.
 
-| Material | Path | Length |
-|---|---|---|
-| 📄 Deliverables I authored (requirements · basic design · detailed design) | [`docs/deliverables_authored_by_kim_taekyoung.pdf`](docs/deliverables_authored_by_kim_taekyoung.pdf) | 40p |
-| 📄 Consolidated full deliverables (teammate PII masked) | [`docs/deliverables_full_redacted.pdf`](docs/deliverables_full_redacted.pdf) | 164p |
-| 🎤 Final presentation | [`docs/presentation_final_redacted.pptx`](docs/presentation_final_redacted.pptx) | 29 slides |
-| 🎯 Achievements exhibition panel | [`docs/exhibition_panel_redacted.pptx`](docs/exhibition_panel_redacted.pptx) | 1 slide |
-| 📝 Revision history memo | [`docs/revision_history.docx`](docs/revision_history.docx) | — |
+<img src="docs/readme/wait_time_en.png" width="100%" alt="Left: the queue on the patient screen. Of four people, my turn (3rd) is highlighted in orange. Top right, the formula: my position 3rd times 5 minutes per patient equals an expected wait of 15 minutes. Below, three steps. 1 Admin adds a patient to the queue and the value in Firebase Realtime DB changes. 2 The patient app receives the change and the position updates without refreshing. 3 In-app alert as my turn nears">
 
-> On slides 1, 4, and 26 of the presentation and slide 1 of the panel, the names of the 4 teammates other than me are masked as `◯◯◯`. My own name (Kim TaeKyoung) and GitHub URL were left as is.
+<p align="center"><sub>Expected wait — my position times the minutes per patient.</sub></p>
 
----
+<table>
+<tr><th width="90" align="left">Situation</th><td>Only during development did we notice that features users clearly need, such as an ID duplicate check and password recovery, were missing from the requirements.</td></tr>
+<tr><th align="left">Action</th><td>I rewrote the requirements analysis with the missing features and revised the design documents to match.</td></tr>
+<tr><th align="left">Result</th><td>Both features went into the sign-up · log-in screens. I learned that <b>requirements must be written down completely, from the user's side, before development starts</b>.</td></tr>
+</table>
 
-## 📚 References (articles cited at the time)
+## 4. Results and limits
 
-- Bae Jun-yeol, *"How much wait time is left?" — check it with a smartphone app*, Medifonews, 2014.01.16
-- Choi Su-sang, *University hospitals enter emergency mode — patient decline raises fears of outpatient care paralysis*, The Financial News, 2024.03.10
+| Item | Result |
+|---|---|
+| App | **Completed as an Android app**, from log-in · sign-up · search to the queue screens (patient · admin) |
+| Live position | When the admin changes the queue, **the position and expected wait on the patient screen change at once** |
+| Testing | Integration test of 6 screens · 41 items, **no issues** (final presentation slides) |
+| Award | **Excellence Award**, 2024 Spring design course exhibition |
+| Documents | Deliverables 164 pages (40 of them written by me) · 29 presentation slides |
 
----
+> [!WARNING]
+> **Limits** — The expected wait is not a measured consultation time; it is the minutes per patient entered by the admin multiplied by the position. Alerts appear only while the app is open; push notifications that arrive with the app closed were not built. The queue is also entered by hand by the admin, not taken from the hospital's registration system.
 
-## ✍️ Retrospective
+## 5. Review
 
-This was my first attempt at addressing a real inconvenience in the medical field — the long wait times at large hospitals — by *"freeing patients from being tied to the space in front of the exam room."* In the process:
+As the first app I built, to solve the inconvenience of waiting on a health check-up day, it made me want to become **a developer who helps the people who come to hospitals**.
 
-- **Real-time synchronization with Firebase Realtime DB** — what had only been student-info CRUD at the learning stage in [the `022_FireBase` chapter of `study-windows-programming`](https://github.com/MoriochoRadio/study-windows-programming) expanded in this project into *"a screen where the queue state changes in real time."*
-- **Multi-platform builds with Xamarin.Forms** — my first hands-on experience developing two heads, Android and UWP, simultaneously from the same code.
-- **My role within team collaboration** — as ENG1 in a 5-person team (PM/CM/QA/ENG×2), I was responsible for authoring 40 pages of deliverables (requirements and design documents) and creating the system architecture and UML. The five `////수정` ("fix") markers in the code and the memos in `수정 내역.docx` (revision history) are truthful traces of *"code that was not finished in one pass."*
+**If I did it again**, I would start development only after listing, from the user's side, the basic features such as log-in.
 
-This experience carried on into later projects:
+## Code and running it
 
-- [`ElderCaringApp`](https://github.com/MoriochoRadio/ElderCaringApp) — the *"patient card + real-time monitoring"* UX expanded into *"a guardian monitoring a senior's condition"*
-- [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) — the real-time location/status display UI pattern
-- [`AI_Lung_1`](https://github.com/MoriochoRadio/AI_Lung_1), `sperm-ai`, `seed-project` — the starting point of *"solving medical problems directly"* expanded into *"medical + AI"*
+| Location | Contents |
+|---|---|
+| [`src/LoginDesign3/`](src/LoginDesign3/) | Shared app code (C# · XAML) — the queue is in `Userqueue.xaml.cs` (patient) · `Queue.xaml.cs` (admin) |
+| [`src/LoginDesign3.Android/`](src/LoginDesign3.Android/) | Android app project |
+| [`src/LoginDesign3.UWP/`](src/LoginDesign3.UWP/) | Windows (UWP) app project |
 
-Xamarin.Forms itself reached end of official support in May 2024, making this repo an archive that no longer builds — but **the medical-domain mindset learned here — *"solve a patient's real inconvenience with code"* — became the foundation of every project that followed.**
+This is the code as of June 2024, with the Firebase key replaced by a placeholder. Official support for Xamarin.Forms ended in May 2024, and I have not checked whether it builds in a current environment.
 
----
+## More
 
-## 🗂️ Related Repositories
+| Document | Contents |
+|---|---|
+| [Full&nbsp;project&nbsp;notes](docs/project-notes.en.md) | The entire previous README (problem definition · technology Q&A · system design · schedule · test results · retrospective) |
+| [Deliverables&nbsp;I&nbsp;wrote](docs/deliverables_authored_by_kim_taekyoung.pdf) | Requirements analysis · basic design · detailed design (40 pages, in Korean) |
+| [All&nbsp;deliverables](docs/deliverables_full_redacted.pdf) · [Slides](docs/presentation_final_redacted.pptx) | Deliverables 164 pages · 29 slides (in Korean) |
+| [Exhibition&nbsp;panel](docs/exhibition_panel_redacted.pptx) | The 1-page panel shown at the exhibition (in Korean) |
 
-### The foundational learning that made this project possible
-- [`study-windows-programming`](https://github.com/MoriochoRadio/study-windows-programming) — `022_FireBase`, `025_SensorMonitering`, `033_Mysql` chapters
-- [`study-java`](https://github.com/MoriochoRadio/study-java) — OOP · interfaces
-- [`study-algorithms`](https://github.com/MoriochoRadio/study-algorithms) — data structures
+## Team
 
-### The next steps this project led to
-- [`ElderCaringApp`](https://github.com/MoriochoRadio/ElderCaringApp) — elder care monitoring
-- [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) — student safety RFID
-- [`AI_Lung_1`](https://github.com/MoriochoRadio/AI_Lung_1) — lung medical imaging AI
-- [`seed-project`](https://github.com/MoriochoRadio/seed-project) — capstone (in progress)
-
----
-
-## License
-
-See [`LICENSE.md`](LICENSE.md). This repository publishes the learning outcomes of an undergraduate team project for portfolio purposes; commercial use requires team agreement.
-
----
-
-*Author: [MoriochoRadio](https://github.com/MoriochoRadio) (KimTaeKyoung) · Dept. of Medical IT Engineering, Konyang University*
+| Role | Work |
+|---|---|
+| **ENG Taekyoung Kim** | **Queue position · expected wait calculation, Firebase Realtime DB sync, requirements analysis · UML** |
+| 4 teammates (PM · CM · QA · ENG) | Schedule management, documents · configuration management, testing · demo video, screen design |
+| Together | Firebase DB structure design, basic · detailed design documents |
